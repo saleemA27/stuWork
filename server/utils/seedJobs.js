@@ -1,0 +1,201 @@
+const Job = require('../models/Job')
+
+const INITIAL_MONGODB_JOBS = [
+  {
+    externalId: 'job-1',
+    organiserId: 'org-1',
+    organiserName: 'Hotel Rome',
+    organiserVerified: true,
+    title: 'Hotel Service Assistant',
+    category: 'Hotel & Restaurant',
+    description:
+      'Assist our banquet and dining team during a full-day corporate leadership luncheon at Hotel Rome. Responsibilities include welcoming guests, guiding table seating, coordinating water/beverage refills, and supporting buffet counter upkeep.',
+    location: 'Plot 42, ITPL Main Road, Whitefield, Bengaluru',
+    city: 'Bengaluru',
+    area: 'Whitefield',
+    distanceKm: 4.2,
+    mapLink: 'https://maps.google.com/?q=Whitefield+Bengaluru',
+    date: '2026-12-15',
+    duration: '1 Day',
+    startTime: '10:00',
+    endTime: '20:00',
+    payment: 900,
+    vacancies: 3,
+    skills: ['Hospitality', 'English & Kannada', 'Guest Relations'],
+    instructions:
+      'Wear crisp black trousers/jeans and plain white or black collared shirt. Lunch and evening tea provided on site. Report 15 minutes early at the Banquet Reception.',
+    contactInfo: '+91 80 4123 7890 (Mr. Ramesh, Banquet Manager)',
+    status: 'active',
+  },
+  {
+    externalId: 'job-2',
+    organiserId: 'org-2',
+    organiserName: 'Koramangala Event Collective',
+    organiserVerified: true,
+    title: 'Tech Summit Registration & Badge Desk Crew',
+    category: 'Event Staffing',
+    description:
+      'Manage attendee QR check-ins, badge printing, and welcome kit distribution for 600+ founders and developers attending the Bengaluru SaaS Meetup.',
+    location: '91springboard, 4th Block, Koramangala, Bengaluru',
+    city: 'Bengaluru',
+    area: 'Koramangala',
+    distanceKm: 1.8,
+    mapLink: 'https://maps.google.com/?q=Koramangala+4th+Block+Bengaluru',
+    date: '2026-12-12',
+    duration: '10 Hours',
+    startTime: '08:30',
+    endTime: '18:30',
+    payment: 1100,
+    vacancies: 5,
+    skills: ['Registration Desk', 'Communication', 'Smartphone Check-in'],
+    instructions:
+      'Bring a fully charged smartphone and power bank. Event t-shirt and meals included.',
+    contactInfo: '+91 80 4901 2245 (Divya, Event Lead)',
+    status: 'active',
+  },
+  {
+    externalId: 'job-3',
+    organiserId: 'org-3',
+    organiserName: 'Blossom Book & Craft Store',
+    organiserVerified: true,
+    title: 'Weekend Pop-Up Store & Cashier Assistant',
+    category: 'Retail & Shop Assistance',
+    description:
+      'Help customers browse curated books and gift hampers during our two-day Winter Book Fair. Assist with shelf restocking, gift wrapping, and UPI/card checkout.',
+    location: '100 Feet Road, Indiranagar, Bengaluru',
+    city: 'Bengaluru',
+    area: 'Indiranagar',
+    distanceKm: 3.5,
+    mapLink: 'https://maps.google.com/?q=100+Feet+Road+Indiranagar+Bengaluru',
+    date: '2026-12-19',
+    duration: '2 Days',
+    startTime: '11:00',
+    endTime: '20:00',
+    payment: 1700,
+    vacancies: 2,
+    skills: ['POS Billing', 'Customer Support', 'Retail Merchandising'],
+    instructions:
+      'Paid ₹850 per day (₹1,700 total for Sat & Sun) via UPI right after Sunday closing.',
+    contactInfo: '+91 80 2520 6610 (Ananya, Store Manager)',
+    status: 'active',
+  },
+  {
+    externalId: 'job-4',
+    organiserId: 'org-4',
+    organiserName: 'QuickLeaf Urban Logistics',
+    organiserVerified: false,
+    title: 'Corporate Gift Box Local Delivery Helper',
+    category: 'Delivery Assistance',
+    description:
+      'Deliver pre-packed festive hampers within a 6 km radius of HSR Layout and Bellandur using your two-wheeler or bicycle. Route list provided in advance.',
+    location: '27th Main Road, Sector 1, HSR Layout, Bengaluru',
+    city: 'Bengaluru',
+    area: 'HSR Layout',
+    distanceKm: 2.6,
+    mapLink: 'https://maps.google.com/?q=HSR+Layout+Sector+1+Bengaluru',
+    date: '2026-12-14',
+    duration: '10 Hours',
+    startTime: '09:30',
+    endTime: '19:30',
+    payment: 1050,
+    vacancies: 4,
+    skills: ['Two-Wheeler License', 'Google Maps Navigation', 'Punctuality'],
+    instructions:
+      'Fuel allowance of ₹200 reimbursed separately on receipt. Valid DL required for two-wheeler riders.',
+    contactInfo: '+91 80 4418 9033 (Suresh, Dispatch Coordinator)',
+    status: 'active',
+  },
+  {
+    externalId: 'job-5',
+    organiserId: 'org-1',
+    organiserName: 'Hotel Rome',
+    organiserVerified: true,
+    title: 'Weekend Wedding Reception Usher & Hospitality',
+    category: 'Weekend Shifts',
+    description:
+      'Welcome guests at the Grand Ballroom entrance, assist elderly visitors with seating, and coordinate gift counter logging during an evening-to-night 12-hour shift.',
+    location: 'Plot 42, ITPL Main Road, Whitefield, Bengaluru',
+    city: 'Bengaluru',
+    area: 'Whitefield',
+    distanceKm: 4.2,
+    mapLink: 'https://maps.google.com/?q=Whitefield+Bengaluru',
+    date: '2026-12-20',
+    duration: '12 Hours',
+    startTime: '10:00',
+    endTime: '22:00',
+    payment: 1250,
+    vacancies: 4,
+    skills: ['Hospitality', 'Crowd Management', 'Polite Communication'],
+    instructions:
+      'Formal ethnic or dark business attire preferred. Two full meals and cab drop within 8 km after 10 PM provided.',
+    contactInfo: '+91 80 4123 7890 (Mr. Ramesh, Banquet Manager)',
+    status: 'active',
+  },
+  {
+    externalId: 'job-6',
+    organiserId: 'org-2',
+    organiserName: 'Koramangala Event Collective',
+    organiserVerified: true,
+    title: 'Temporary Back-Office Document & Data Assistant',
+    category: 'Temporary Office Work',
+    description:
+      'Sort vendor invoices, verify attendee registration spreadsheets in Excel/Google Sheets, and prepare welcome folders in our air-conditioned Koramangala office.',
+    location: '80 Feet Road, 4th Block, Koramangala, Bengaluru',
+    city: 'Bengaluru',
+    area: 'Koramangala',
+    distanceKm: 1.5,
+    mapLink: 'https://maps.google.com/?q=80+Feet+Road+Koramangala+Bengaluru',
+    date: '2026-12-10',
+    duration: '1 Day',
+    startTime: '10:00',
+    endTime: '18:00',
+    payment: 800,
+    vacancies: 2,
+    skills: ['MS Excel', 'Data Entry', 'Attention to Detail'],
+    instructions:
+      'Bring your own laptop if possible (2 backup laptops available at office). Coffee & snacks provided.',
+    contactInfo: '+91 80 4901 2245 (Neha, Operations)',
+    status: 'active',
+  },
+  {
+    externalId: 'job-7',
+    organiserId: 'org-3',
+    organiserName: 'Blossom Book & Craft Store',
+    organiserVerified: true,
+    title: 'Stock Audit & Barcoding Helper (Mysuru Branch)',
+    category: 'Retail & Shop Assistance',
+    description:
+      'Support our annual inventory count and barcode tagging for new academic books at our Mysuru store.',
+    location: 'Devaraja Urs Road, Mysuru',
+    city: 'Mysuru',
+    area: 'Devaraja Urs Road',
+    distanceKm: 12.0,
+    mapLink: 'https://maps.google.com/?q=Devaraja+Urs+Road+Mysuru',
+    date: '2026-12-16',
+    duration: '1 Day',
+    startTime: '09:30',
+    endTime: '18:30',
+    payment: 750,
+    vacancies: 3,
+    skills: ['Inventory Count', 'Attention to Detail'],
+    instructions: 'Handheld barcode scanners and training provided at 9:30 AM.',
+    contactInfo: '+91 80 2520 6610',
+    status: 'active',
+  },
+]
+
+let seeded = false
+
+async function ensureJobsSeeded() {
+  if (seeded) return
+  const count = await Job.countDocuments()
+  if (count === 0) {
+    await Job.insertMany(INITIAL_MONGODB_JOBS)
+    console.log(`[Jobs] Seeded ${INITIAL_MONGODB_JOBS.length} active shifts into stuwork.jobs`)
+  }
+  seeded = true
+}
+
+module.exports = {
+  ensureJobsSeeded,
+}
